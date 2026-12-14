@@ -36,21 +36,21 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-20 px-4 border-t border-white/5">
+    <section id="projects" className="py-20 px-4 bg-slate-50 dark:bg-[#090d1a] border-t border-slate-200 dark:border-white/5 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         <p className="text-primary uppercase tracking-widest text-sm font-semibold mb-2 text-center">Portfolio</p>
-        <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-16 text-white">
+        <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-16 text-slate-900 dark:text-white">
           Featured <span className="text-primary">Work</span>
         </h2>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, idx) => (
-            <div key={idx} className="relative rounded-2xl overflow-hidden group min-h-[450px] flex items-center justify-center text-center p-8 border border-white/10 hover:shadow-[0_0_40px_rgba(212,175,55,0.4)] hover:border-primary/40 transition-all duration-500">
+            <div key={idx} className="relative rounded-2xl overflow-hidden group min-h-[450px] flex items-center justify-center text-center p-8 border border-white/10 hover:shadow-[0_0_40px_rgba(255,0,0,0.4)] hover:border-primary/40 transition-all duration-500">
 
               {/* Background Image & Overlay */}
-              <div className="absolute inset-0 z-0 bg-[#0a0a0a]">
+              <div className="absolute inset-0 z-0 bg-[#0e162b]">
                 <img src={project.img} alt={project.title} className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-80 group-hover:brightness-110 mix-blend-luminosity group-hover:mix-blend-normal" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0a0a0a] via-black/80 to-black/60 group-hover:via-black/60 group-hover:to-black/40 transition-all duration-700"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#090d1a] via-[#090d1a]/80 to-[#090d1a]/60 group-hover:via-[#090d1a]/60 group-hover:to-[#090d1a]/40 transition-all duration-700"></div>
               </div>
 
               {/* Content */}

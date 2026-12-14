@@ -30,10 +30,10 @@ const ParticlesBackground = () => {
         },
         particles: {
           color: {
-            value: "#d4af37", // Primary gold color
+            value: "#ff0000", // Primary red color
           },
           links: {
-            color: "#d4af37",
+            color: "#ff0000",
             distance: 150,
             enable: true,
             opacity: 0.3,

@@ -64,25 +64,25 @@ const Chatbot = () => {
 
   return (
     <>
-      <div className={`fixed bottom-24 right-8 w-80 md:w-96 bg-[#111] border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform origin-bottom-right ${isOpen ? 'scale-100 opacity-100 z-50' : 'scale-0 opacity-0 pointer-events-none'}`}>
-        <div className="bg-black border-b border-white/10 p-4 flex justify-between items-center">
+      <div className={`fixed bottom-24 left-6 w-80 md:w-96 bg-white dark:bg-[#0e162b] border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform origin-bottom-left ${isOpen ? 'scale-100 opacity-100 z-50' : 'scale-0 opacity-0 pointer-events-none'}`}>
+        <div className="bg-slate-100 dark:bg-[#090d1a] border-b border-slate-200 dark:border-white/10 p-4 flex justify-between items-center">
           <div className="flex items-center gap-2 text-primary font-semibold">
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
             Quick Chat
           </div>
-          <button onClick={() => setIsOpen(false)} className="text-gray-400 hover:text-white transition-colors">
+          <button onClick={() => setIsOpen(false)} className="text-slate-500 dark:text-gray-400 hover:text-slate-900 dark:hover:text-white transition-colors">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
           </button>
         </div>
 
-        <div className="p-4 h-80 overflow-y-auto flex flex-col gap-3 custom-scrollbar bg-black/40">
+        <div className="p-4 h-80 overflow-y-auto flex flex-col gap-3 custom-scrollbar bg-slate-50 dark:bg-[#090d1a]/60">
           {messages.map((msg, idx) => (
-            <div key={idx} className={`max-w-[85%] p-3 rounded-2xl text-sm ${msg.sender === 'user' ? 'bg-primary text-black self-end rounded-br-sm' : 'bg-white/10 text-white self-start border border-white/5 rounded-bl-sm'}`}>
+            <div key={idx} className={`max-w-[85%] p-3 rounded-2xl text-sm ${msg.sender === 'user' ? 'bg-primary text-white self-end rounded-br-sm' : 'bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white self-start border border-slate-300/60 dark:border-white/5 rounded-bl-sm'}`}>
               {msg.text}
             </div>
           ))}
           {isTyping && (
-            <div className="bg-white/10 text-white self-start border border-white/5 p-3 rounded-2xl rounded-bl-sm text-sm flex gap-1">
+            <div className="bg-slate-200 dark:bg-white/10 text-slate-800 dark:text-white self-start border border-slate-300/60 dark:border-white/5 p-3 rounded-2xl rounded-bl-sm text-sm flex gap-1">
               <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></span>
               <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-75"></span>
               <span className="w-2 h-2 bg-gray-400 rounded-full animate-bounce delay-150"></span>
@@ -91,15 +91,15 @@ const Chatbot = () => {
           <div ref={messagesEndRef} />
         </div>
 
-        <form onSubmit={handleSend} className="p-3 bg-black border-t border-white/10 flex gap-2">
+        <form onSubmit={handleSend} className="p-3 bg-slate-100 dark:bg-[#090d1a] border-t border-slate-200 dark:border-white/10 flex gap-2">
           <input 
             type="text" 
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask about Alula..." 
-            className="flex-1 bg-white/5 border border-white/10 rounded-full px-4 py-2 text-sm text-white focus:outline-none focus:border-primary/50"
+            className="flex-1 bg-white dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-full px-4 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-primary/50"
           />
-          <button type="submit" className="w-10 h-10 bg-primary text-black rounded-full flex items-center justify-center hover:bg-yellow-500 transition-colors shrink-0">
+          <button type="submit" className="w-10 h-10 bg-primary text-white rounded-full flex items-center justify-center hover:bg-red-600 transition-colors shrink-0">
             <svg className="w-4 h-4 transform translate-x-px -translate-y-px" fill="currentColor" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
           </button>
         </form>
@@ -107,7 +107,8 @@ const Chatbot = () => {
 
       <button 
         onClick={() => setIsOpen(!isOpen)} 
-        className={`fixed bottom-8 right-8 w-14 h-14 bg-primary text-black rounded-full shadow-lg shadow-primary/20 flex items-center justify-center hover:scale-110 transition-transform z-40 ${isOpen ? 'rotate-90 scale-0' : 'rotate-0 scale-100'}`}
+        aria-label="Open quick chat"
+        className={`fixed bottom-6 left-6 w-12 h-12 bg-primary text-white rounded-xl shadow-[0_0_20px_rgba(255,0,0,0.45)] flex items-center justify-center hover:bg-red-600 hover:scale-105 transition-all z-40 ${isOpen ? 'rotate-90 scale-0' : 'rotate-0 scale-100'}`}
       >
         <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
       </button>

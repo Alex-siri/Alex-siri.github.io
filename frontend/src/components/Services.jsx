@@ -16,30 +16,30 @@ const Services = () => {
   ];
 
   return (
-    <section id="services" className="py-20 px-4 bg-black/50 border-t border-white/5">
+    <section id="services" className="py-20 px-4 bg-slate-50 dark:bg-[#090d1a] border-t border-slate-200 dark:border-white/5 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
         <p className="text-primary uppercase tracking-widest text-sm font-semibold mb-2 text-center">What I Do</p>
-        <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-16">
+        <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-16 text-slate-900 dark:text-white">
           My <span className="text-primary">Services</span>
         </h2>
         
         <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
           {/* Visual Image Section */}
-          <div className="relative rounded-2xl overflow-hidden group border border-white/10 shadow-[0_0_30px_rgba(212,175,55,0.1)] hover:shadow-[0_0_40px_rgba(212,175,55,0.3)] hover:border-primary/40 transition-all duration-500">
-            <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none"></div>
+          <div className="relative rounded-2xl overflow-hidden group border border-slate-200 dark:border-white/10 shadow-[0_0_30px_rgba(255,0,0,0.12)] hover:shadow-[0_0_40px_rgba(255,0,0,0.3)] hover:border-primary/40 transition-all duration-500">
+            <div className="absolute inset-0 bg-black/10 dark:bg-[#090d1a]/20 group-hover:bg-transparent transition-colors duration-500 z-10 pointer-events-none"></div>
             <img src="/assets/services.png" alt="Web Development and UI/UX Design" className="w-full h-auto object-cover transform transition-transform duration-700 group-hover:scale-105" />
           </div>
 
           {/* Services Cards Section */}
           <div className="flex flex-col gap-6">
             {services.map((service, idx) => (
-              <div key={idx} className="bg-white/5 border border-white/10 p-8 rounded-xl hover:-translate-x-2 hover:shadow-[0_10px_30px_rgba(212,175,55,0.15)] hover:border-primary/40 transition-all duration-300 flex items-start gap-6 group">
-                <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex-shrink-0 flex items-center justify-center border border-primary/20 group-hover:bg-primary group-hover:text-black transition-colors duration-300">
+              <div key={idx} className="bg-white dark:bg-[#0e162b] border border-slate-200 dark:border-white/10 p-8 rounded-xl hover:-translate-x-2 hover:shadow-[0_10px_30px_rgba(255,0,0,0.2)] hover:border-primary/40 transition-all duration-300 flex items-start gap-6 group">
+                <div className="w-16 h-16 bg-primary/10 text-primary rounded-full flex-shrink-0 flex items-center justify-center border border-primary/20 group-hover:bg-primary group-hover:text-white transition-colors duration-300">
                   {service.icon}
                 </div>
                 <div>
-                  <h3 className="text-2xl font-bold mb-3 text-white group-hover:text-primary transition-colors">{service.title}</h3>
-                  <p className="text-gray-400 leading-relaxed text-sm md:text-base">{service.description}</p>
+                  <h3 className="text-2xl font-bold mb-3 text-slate-900 dark:text-white group-hover:text-primary transition-colors">{service.title}</h3>
+                  <p className="text-slate-600 dark:text-gray-400 leading-relaxed text-sm md:text-base">{service.description}</p>
                 </div>
               </div>
             ))}
