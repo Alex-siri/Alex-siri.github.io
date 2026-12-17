@@ -1,0 +1,31 @@
+
+> portfolio-react@0.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 10 modules transformed.
+x Build failed in 707ms
+error during build:
+[vite:esbuild] Transform failed with 1 error:
+/Mydrive/Programming courses/Projects/Future intern project/FUTURE_FS_01/frontend/src/components/Contact.jsx:144:3: ERROR: Expected ")" but found ":"
+file: /Mydrive/Programming courses/Projects/Future intern project/FUTURE_FS_01/frontend/src/components/Contact.jsx:144:3
+
+Expected ")" but found ":"
+142|  144:               
+143|  145:               {status.message && (
+144|  146:                 <p className={`text-center text-sm font-medium ${status.isError ? 'text-red-400' : 'text-green-400'}`}>
+   |     ^
+145|  147:                   {status.message}
+146|  148:                 </p>
+
+    at failureErrorWithLog (/Mydrive/Programming courses/Projects/Future intern project/FUTURE_FS_01/frontend/node_modules/esbuild/lib/main.js:1472:15)
+    at /Mydrive/Programming courses/Projects/Future intern project/FUTURE_FS_01/frontend/node_modules/esbuild/lib/main.js:755:50
+    at responseCallbacks.<computed> (/Mydrive/Programming courses/Projects/Future intern project/FUTURE_FS_01/frontend/node_modules/esbuild/lib/main.js:622:9)
+    at handleIncomingPacket (/Mydrive/Programming courses/Projects/Future intern project/FUTURE_FS_01/frontend/node_modules/esbuild/lib/main.js:677:12)
+    at Socket.readFromStdout (/Mydrive/Programming courses/Projects/Future intern project/FUTURE_FS_01/frontend/node_modules/esbuild/lib/main.js:600:7)
+    at Socket.emit (node:events:524:28)
+    at addChunk (node:internal/streams/readable:561:12)
+    at readableAddChunkPushByteMode (node:internal/streams/readable:512:3)
+    at Readable.push (node:internal/streams/readable:392:5)
+    at Pipe.onStreamRead (node:internal/stream_base_commons:191:23)
