@@ -27,8 +27,8 @@ const Certificates = () => {
   return (
     <section id="certificates" className="py-20 px-4 bg-white dark:bg-[#0d1321] border-t border-slate-200 dark:border-white/5 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        <p className="text-primary uppercase tracking-widest text-sm font-semibold mb-2 text-center">Achievements</p>
-        <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-16 text-slate-900 dark:text-white">
+        <p data-scroll-reveal="fade-up" className="text-primary uppercase tracking-widest text-sm font-semibold mb-2 text-center">Achievements</p>
+        <h2 data-scroll-reveal="fade-up" className="text-4xl md:text-5xl font-serif font-bold text-center mb-16 text-slate-900 dark:text-white">
           My <span className="text-primary">Certificates</span>
         </h2>
         
@@ -36,7 +36,7 @@ const Certificates = () => {
           {docs.map((doc, idx) => {
             const isPdf = /\.pdf$/i.test(doc.file);
             return (
-              <div key={idx} className="bg-slate-50 dark:bg-[#0e162b] border border-slate-200 dark:border-white/10 p-6 rounded-xl hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(255,0,0,0.2)] transition-all duration-300 flex flex-col items-start text-left">
+              <div key={idx} data-scroll-reveal="fade-up" style={{ '--reveal-delay': `${idx * 80}ms` }} className="bg-slate-50 dark:bg-[#0e162b] border border-slate-200 dark:border-white/10 p-6 rounded-xl hover:-translate-y-2 hover:shadow-[0_10px_30px_rgba(255,0,0,0.2)] transition-all duration-300 flex flex-col items-start text-left">
                 {/* Document Preview */}
                 <div className="w-full h-52 mb-6 rounded-lg overflow-hidden border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 relative group">
                   <a href={doc.file} target="_blank" rel="noreferrer" className="absolute inset-0 z-10 cursor-pointer bg-transparent group-hover:bg-primary/5 transition-colors flex items-center justify-center">

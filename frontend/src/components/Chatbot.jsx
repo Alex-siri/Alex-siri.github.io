@@ -64,7 +64,7 @@ const Chatbot = () => {
 
   return (
     <>
-      <div className={`fixed bottom-24 left-6 w-80 md:w-96 bg-white dark:bg-[#0e162b] border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform origin-bottom-left ${isOpen ? 'scale-100 opacity-100 z-50' : 'scale-0 opacity-0 pointer-events-none'}`}>
+      <div className={`fixed bottom-24 left-5 w-[calc(100vw-2.5rem)] max-w-80 md:max-w-none md:w-96 bg-white dark:bg-[#0e162b] border border-slate-200 dark:border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden transition-all duration-300 transform origin-bottom-left ${isOpen ? 'scale-100 opacity-100 z-50' : 'scale-0 opacity-0 pointer-events-none'}`}>
         <div className="bg-slate-100 dark:bg-[#090d1a] border-b border-slate-200 dark:border-white/10 p-4 flex justify-between items-center">
           <div className="flex items-center gap-2 text-primary font-semibold">
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
@@ -108,7 +108,7 @@ const Chatbot = () => {
       <button 
         onClick={() => setIsOpen(!isOpen)} 
         aria-label="Open quick chat"
-        className={`fixed bottom-6 left-6 w-12 h-12 bg-primary text-white rounded-xl shadow-[0_0_20px_rgba(255,0,0,0.45)] flex items-center justify-center hover:bg-red-600 hover:scale-105 transition-all z-40 ${isOpen ? 'rotate-90 scale-0' : 'rotate-0 scale-100'}`}
+        className={`fixed bottom-5 left-5 w-14 h-14 bg-primary text-white rounded-2xl shadow-[0_8px_32px_rgba(255,0,0,0.35),inset_0_0_0_1px_rgba(255,255,255,0.1)] flex items-center justify-center hover:bg-red-600 hover:scale-105 transition-all z-40 ${isOpen ? 'rotate-90 scale-0' : 'rotate-0 scale-100'}`}
       >
         <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
       </button>

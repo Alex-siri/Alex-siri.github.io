@@ -38,14 +38,14 @@ const Projects = () => {
   return (
     <section id="projects" className="py-20 px-4 bg-slate-50 dark:bg-[#090d1a] border-t border-slate-200 dark:border-white/5 transition-colors duration-300">
       <div className="max-w-7xl mx-auto">
-        <p className="text-primary uppercase tracking-widest text-sm font-semibold mb-2 text-center">Portfolio</p>
-        <h2 className="text-4xl md:text-5xl font-serif font-bold text-center mb-16 text-slate-900 dark:text-white">
+        <p data-scroll-reveal="fade-up" className="text-primary uppercase tracking-widest text-sm font-semibold mb-2 text-center">Portfolio</p>
+        <h2 data-scroll-reveal="fade-up" className="text-4xl md:text-5xl font-serif font-bold text-center mb-16 text-slate-900 dark:text-white">
           Featured <span className="text-primary">Work</span>
         </h2>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, idx) => (
-            <div key={idx} className="relative rounded-2xl overflow-hidden group min-h-[450px] flex items-center justify-center text-center p-8 border border-white/10 hover:shadow-[0_0_40px_rgba(255,0,0,0.4)] hover:border-primary/40 transition-all duration-500">
+            <div key={idx} data-scroll-reveal="fade-up" style={{ '--reveal-delay': `${idx * 100}ms` }} className="relative rounded-2xl overflow-hidden group min-h-[450px] flex items-center justify-center text-center p-8 border border-white/10 hover:shadow-[0_0_40px_rgba(255,0,0,0.4)] hover:border-primary/40 transition-all duration-500">
 
               {/* Background Image & Overlay */}
               <div className="absolute inset-0 z-0 bg-[#0e162b]">
