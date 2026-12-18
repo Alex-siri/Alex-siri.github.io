@@ -9,12 +9,15 @@ const getApiUrl = (path) => {
   return `${apiBaseUrl.replace(/\/+$/, '')}${path}`;
 };
 
+const createEmailFallback = (subject, body) =>
+  `mailto:alulamuzey@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
 const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
   const [formData, setFormData] = useState({ firstName: '', lastName: '', email: '', phone: '', message: '' });
-  const [status, setStatus] = useState({ submitting: false, message: '', isError: false });
+  const [status, setStatus] = useState({ submitting: false, message: '', isError: false, fallbackUrl: '' });
   const [rating, setRating] = useState(0);
   const [feedbackData, setFeedbackData] = useState({ name: '', title: '', message: '', email: '' });
-  const [feedbackStatus, setFeedbackStatus] = useState({ submitting: false, message: '', isError: false });
+  const [feedbackStatus, setFeedbackStatus] = useState({ submitting: false, message: '', isError: false, fallbackUrl: '' });
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -22,7 +25,7 @@ const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus({ submitting: true, message: '', isError: false });
+    setStatus({ submitting: true, message: '', isError: false, fallbackUrl: '' });
 
     try {
       const payload = {
@@ -31,6 +34,10 @@ const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
         phone: formData.phone,
         message: formData.message
       };
+      const fallbackUrl = createEmailFallback(
+        `Portfolio message from ${payload.name}`,
+        [`Name: ${payload.name}`, `Email: ${payload.email}`, `Phone: ${payload.phone}`, '', payload.message].join('\n')
+      );
 
       const response = await fetch(getApiUrl('/contact'), {
         method: 'POST',
@@ -41,13 +48,33 @@ const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
       const data = await response.json();
       
       if (response.ok && data.success) {
-        setStatus({ submitting: false, message: 'Message sent successfully!', isError: false });
+        setStatus({ submitting: false, message: 'Message sent successfully!', isError: false, fallbackUrl: '' });
         setFormData({ firstName: '', lastName: '', email: '', phone: '', message: '' });
       } else {
-        setStatus({ submitting: false, message: data.message || 'Failed to send message.', isError: true });
+        setStatus({
+          submitting: false,
+          message: data.message || 'Failed to send message.',
+          isError: true,
+          fallbackUrl
+        });
       }
     } catch (err) {
-      setStatus({ submitting: false, message: err.message || 'Network error. Please try again later.', isError: true });
+      const fallbackUrl = createEmailFallback(
+        `Portfolio message from ${formData.firstName} ${formData.lastName}`,
+        [
+          `Name: ${formData.firstName} ${formData.lastName}`,
+          `Email: ${formData.email}`,
+          `Phone: ${formData.phone}`,
+          '',
+          formData.message
+        ].join('\n')
+      );
+      setStatus({
+        submitting: false,
+        message: err instanceof TypeError ? 'Could not reach the email service.' : err.message || 'Network error. Please try again later.',
+        isError: true,
+        fallbackUrl
+      });
     }
   };
 
@@ -62,30 +89,63 @@ const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
       return;
     }
 
-    setFeedbackStatus({ submitting: true, message: '', isError: false });
+    setFeedbackStatus({ submitting: true, message: '', isError: false, fallbackUrl: '' });
     try {
+      const payload = {
+        ...feedbackData,
+        name: feedbackData.name.trim(),
+        email: feedbackData.email.trim(),
+        message: feedbackData.message.trim(),
+        rating
+      };
+      const fallbackUrl = createEmailFallback(
+        `Portfolio feedback from ${payload.name}`,
+        [
+          `Name: ${payload.name}`,
+          `Title: ${payload.title || 'Not provided'}`,
+          `Email: ${payload.email || 'Not provided'}`,
+          `Rating: ${rating || 'Not provided'}`,
+          '',
+          payload.message || 'No written comment.'
+        ].join('\n')
+      );
       const response = await fetch(getApiUrl('/feedback'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...feedbackData,
-          name: feedbackData.name.trim(),
-          email: feedbackData.email.trim(),
-          message: feedbackData.message.trim(),
-          rating
-        })
+        body: JSON.stringify(payload)
       });
       const data = await response.json();
 
       if (response.ok && data.success) {
-        setFeedbackStatus({ submitting: false, message: 'Thanks! Your feedback was sent.', isError: false });
+        setFeedbackStatus({ submitting: false, message: 'Thanks! Your feedback was sent.', isError: false, fallbackUrl: '' });
         setFeedbackData({ name: '', title: '', message: '', email: '' });
         setRating(0);
       } else {
-        setFeedbackStatus({ submitting: false, message: data.message || 'Failed to send feedback.', isError: true });
+        setFeedbackStatus({
+          submitting: false,
+          message: data.message || 'Failed to send feedback.',
+          isError: true,
+          fallbackUrl
+        });
       }
     } catch (err) {
-      setFeedbackStatus({ submitting: false, message: err.message || 'Network error. Please try again later.', isError: true });
+      const fallbackUrl = createEmailFallback(
+        `Portfolio feedback from ${feedbackData.name}`,
+        [
+          `Name: ${feedbackData.name}`,
+          `Title: ${feedbackData.title || 'Not provided'}`,
+          `Email: ${feedbackData.email || 'Not provided'}`,
+          `Rating: ${rating || 'Not provided'}`,
+          '',
+          feedbackData.message || 'No written comment.'
+        ].join('\n')
+      );
+      setFeedbackStatus({
+        submitting: false,
+        message: err instanceof TypeError ? 'Could not reach the email service.' : err.message || 'Network error. Please try again later.',
+        isError: true,
+        fallbackUrl
+      });
     }
   };
 
@@ -152,42 +212,43 @@ const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
           
           {/* Right Column: Contact Form */}
           <div data-scroll-reveal="fade-left" className="bg-white dark:bg-[#182235] border border-slate-200 dark:border-white/10 p-6 sm:p-8 rounded-2xl shadow-xl">
-            <div className="bg-slate-50/70 dark:bg-[#1e293b]/55 border border-slate-200 dark:border-white/10 p-6 rounded-xl h-full flex flex-col justify-between">
+            <div className="bg-slate-50/70 dark:bg-[#1e293b]/55 border border-slate-200 dark:border-white/10 p-6 max-[639px]:px-9 rounded-xl h-full flex flex-col justify-between max-[639px]:justify-start">
               <div>
-                <h2 className="text-3xl font-bold text-slate-900 dark:text-white">Contact <span className="text-primary">Me!</span></h2>
-                <div className="w-12 h-1 bg-primary rounded-full mt-2 mb-6"></div>
+                <h2 className="text-[1.8rem] sm:text-[32px] leading-[35px] sm:leading-[39px] font-bold text-slate-900 dark:text-white">Contact <span className="text-primary">Me!</span></h2>
+                <div className="w-12 h-1 bg-primary rounded-full mt-2 mb-[6px] max-[639px]:mb-1"></div>
               </div>
               
-              <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <form onSubmit={handleSubmit} className="flex flex-col gap-y-2 sm:gap-y-[10px]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 sm:gap-y-[10px]">
                   <div>
-                    <input type="text" name="firstName" required value={formData.firstName} onChange={handleChange} className="w-full bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors shadow-sm" placeholder="First Name" />
+                    <input type="text" name="firstName" required value={formData.firstName} onChange={handleChange} className="w-full h-[39px] sm:h-[44px] bg-white dark:bg-[#1e293b]/80 border border-slate-300 dark:border-white/10 rounded-lg px-3 text-[13px] sm:text-[14.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors" placeholder="First Name" />
                   </div>
                   <div>
-                    <input type="text" name="lastName" required value={formData.lastName} onChange={handleChange} className="w-full bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors shadow-sm" placeholder="Last Name" />
+                    <input type="text" name="lastName" required value={formData.lastName} onChange={handleChange} className="w-full h-[39px] sm:h-[44px] bg-white dark:bg-[#1e293b]/80 border border-slate-300 dark:border-white/10 rounded-lg px-3 text-[13px] sm:text-[14.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors" placeholder="Last Name" />
                   </div>
                 </div>
                 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 sm:gap-y-[10px]">
                   <div>
-                    <input type="email" name="email" required value={formData.email} onChange={handleChange} className="w-full bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors shadow-sm" placeholder="Email" />
+                    <input type="email" name="email" required value={formData.email} onChange={handleChange} className="w-full h-[39px] sm:h-[44px] bg-white dark:bg-[#1e293b]/80 border border-slate-300 dark:border-white/10 rounded-lg px-3 text-[13px] sm:text-[14.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors" placeholder="Email" />
                   </div>
                   <div>
-                    <input type="text" name="phone" required value={formData.phone} onChange={handleChange} className="w-full bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors shadow-sm" placeholder="Phone Number" />
+                    <input type="text" name="phone" required value={formData.phone} onChange={handleChange} className="w-full h-[39px] sm:h-[44px] bg-white dark:bg-[#1e293b]/80 border border-slate-300 dark:border-white/10 rounded-lg px-3 text-[13px] sm:text-[14.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors" placeholder="Phone Number" />
                   </div>
                 </div>
 
                 <div>
-                  <textarea name="message" required rows="5" value={formData.message} onChange={handleChange} className="w-full bg-white dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors resize-none shadow-sm" placeholder="Your Message"></textarea>
+                  <textarea name="message" required rows="5" value={formData.message} onChange={handleChange} className="w-full h-[125px] sm:h-[140px] bg-white dark:bg-[#1e293b]/80 border border-slate-300 dark:border-white/10 rounded-lg px-3 py-3 text-[13px] sm:text-[14.5px] text-slate-900 dark:text-slate-100 placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors resize-none" placeholder="Your Message"></textarea>
                 </div>
                 
-                <button type="submit" disabled={status.submitting} className="w-full bg-primary text-white font-bold py-3.5 rounded-lg hover:bg-red-600 transition-colors shadow-[0_0_20px_rgba(255,0,0,0.4)] disabled:opacity-50 mt-2">
+                <button type="submit" disabled={status.submitting} className="w-full h-[27px] sm:h-[47px] bg-primary text-white text-[11.65px] sm:text-base font-semibold py-0 rounded-[11px] hover:bg-red-600 transition-colors shadow-[0_5px_18px_rgba(255,0,0,0.35)] disabled:opacity-50 mt-1 sm:mt-2">
                   {status.submitting ? 'Sending...' : 'Send Message'}
                 </button>
                 
                 {status.message && (
                   <p className={`text-center text-sm font-medium ${status.isError ? 'text-red-500 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
                     {status.message}
+                    {status.fallbackUrl && <> <a href={status.fallbackUrl} className="underline underline-offset-2">Email me directly</a></>}
                   </p>
                 )}
               </form>
@@ -215,8 +276,8 @@ const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
 
             <form className="space-y-4" onSubmit={handleFeedbackSubmit}>
               <input type="text" name="name" value={feedbackData.name} onChange={handleFeedbackChange} placeholder="Your name *" required className="w-full bg-slate-50 dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors" />
-              <input type="text" name="title" value={feedbackData.title} onChange={handleFeedbackChange} placeholder="Your title or position (optional)" className="w-full bg-slate-50 dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors" />
-              <textarea name="message" value={feedbackData.message} onChange={handleFeedbackChange} placeholder="Your feedback (optional if you choose a rating)" rows="4" className="w-full bg-slate-50 dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
+              <input type="text" name="title" value={feedbackData.title} onChange={handleFeedbackChange} placeholder="Your title or position (e.g. CEO, Designer, Client)" className="w-full bg-slate-50 dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors" />
+              <textarea name="message" value={feedbackData.message} onChange={handleFeedbackChange} placeholder="Your feedback (optional but appreciated!)" rows="4" className="w-full bg-slate-50 dark:bg-[#1e293b] border border-slate-300 dark:border-white/10 rounded-lg px-4 py-3 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-gray-400 focus:outline-none focus:border-primary transition-colors resize-none"></textarea>
               
               <div>
                 <p className="text-slate-500 dark:text-gray-400 mb-2 text-sm">Rate your experience</p>
@@ -238,6 +299,7 @@ const Contact = ({ isFeedbackOpen, onOpenFeedback, onCloseFeedback }) => {
               {feedbackStatus.message && (
                 <p role="status" className={`text-center text-sm font-medium ${feedbackStatus.isError ? 'text-red-500 dark:text-red-400' : 'text-green-600 dark:text-green-400'}`}>
                   {feedbackStatus.message}
+                  {feedbackStatus.fallbackUrl && <> <a href={feedbackStatus.fallbackUrl} className="underline underline-offset-2">Email me directly</a></>}
                 </p>
               )}
               <p className="text-center text-slate-400 dark:text-gray-500 text-xs mt-2">Takes only 30 seconds</p>

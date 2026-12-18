@@ -17,7 +17,7 @@ const SOCIAL_LINKS = [
   },
   {
     name: 'LinkedIn',
-    href: 'https://linkedin.com/in/Alex-siri',
+    href: 'https://www.linkedin.com/in/alula-m-araya/',
     external: true,
     icon: (
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
