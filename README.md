@@ -2,13 +2,6 @@
 
 A sleek, responsive, and modern personal portfolio website built for Alula Muzey, an aspiring full-stack developer.
 
-## 📸 Preview
-
-| Hero Section | Feature Section |
-|---|---|
-| ![Hero Dark](assets/screenshots/hero-dark.png) | ![Features](assets/screenshots/features-light.png) |
-| ![Screenshot 1](assets/screenshots/Screenshot%20from%202026-04-13%2021-06-16.png) | ![Screenshot 2](assets/screenshots/Screenshot%20from%202026-04-13%2021-06-23.png) |
-
 ## ✨ Features
 - **Interactive Particle Network:** A dynamic, neon-green particle system that dynamically pushes away from the user cursor using tsParticles.
 - **Premium Dark Theme:** A crisp, high-contrast dark layout tailored specifically for a sleek developer aesthetic.
@@ -46,25 +39,33 @@ FUTURE_FS_01/
 	└── package.json
 ```
 
-## 🛠️ How to Run Locally
+## 🛠️ Run locally
 
-### 1. Start the Backend Server
-The project uses a local Express server to handle contact form submissions.
-```bash
-cd backend
-npm install
-node index.js
-```
-*Note: The server will run on `http://localhost:3000`.*
+The backend requires Node.js 20 (see `backend/.nvmrc`).
 
-### 2. View the Frontend
-Open `index.html` in your browser. For the development experience, it is highly recommended to use the **Live Server** extension in VS Code.
+1. Copy `backend/.env.example` to `backend/.env` and set `SMTP_USER`, `SMTP_PASS`, and `CONTACT_EMAIL`. For Gmail, use an App Password for `SMTP_PASS`, not your normal account password.
+2. In one terminal, start the API:
+   ```bash
+   cd backend
+   npm ci
+   npm start
+   ```
+   The API listens on `http://localhost:3001`.
+3. In a second terminal, start the frontend:
+   ```bash
+   cd frontend
+   npm ci
+   npm run dev
+   ```
+   Open the Vite URL shown in the terminal (usually `http://localhost:5173`).
 
-## 📬 Contact Form Configuration
-If you need to change your email or re-authenticate in the future:
-1. Ensure 2-Step Verification is on for your Google Account.
-2. Go to `https://myaccount.google.com/apppasswords` and generate a new **App Password**.
-3. Place the 16-character password into `backend/index.js` inside the `transporter` auth object.
+## Contact and feedback email setup
+
+Email is sent by the Express API in `backend/`. It cannot send until `SMTP_USER` and `SMTP_PASS` are configured.
+
+For production, deploy the included `render.yaml` blueprint and add the SMTP credentials as private Render environment variables. The Pages workflow uses `https://alula-portfolio-api.onrender.com` by default; if Render gives the service a different URL, set the GitHub Actions repository variable `VITE_API_BASE_URL` to that API's base URL and rerun **Deploy portfolio to GitHub Pages**.
+
+Never commit `.env` files or put SMTP credentials in frontend code. If an SMTP app password was previously committed, revoke it and create a replacement before configuring the host.
 
 ---
 *Developed by Alula Muzey*
